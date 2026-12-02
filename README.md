@@ -50,10 +50,6 @@ The designs are evaluated at a clock period of 10 ns (100 MHz).
 - LUT utilization increases from 28 to 41, while register utilization increases from 33 to 87 flip-flops.
 - Both designs use zero DSP blocks, implementing multiplication with FPGA logic resources.
 
-## Conclusion
-
-The comparison demonstrates the throughput advantage of pipelining. By processing multiple multiplication operations simultaneously across pipeline stages, the pipelined architecture improves reported steady-state throughput while requiring additional LUTs and flip-flops. The non-pipelined architecture uses fewer resources but processes operations sequentially.
-
 ## Tools and Technologies
 
 - Verilog HDL
@@ -61,13 +57,3 @@ The comparison demonstrates the throughput advantage of pipelining. By processin
 - Carry Select Adder (CSLA)
 - Shift-and-add multiplication
 - Pipelining and circular buffering
-
-## Repository Contents
-
-- `RTL/` — Design source files
-- `Testbench/` — Simulation testbench files
-- `FPGA Implementation/` — FPGA implementation files and results
-
-## Project Status
-
-Design, simulation, and implementation comparison documented. See the implementation report for the detailed results.
