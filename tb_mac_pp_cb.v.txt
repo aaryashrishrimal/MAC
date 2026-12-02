@@ -1,0 +1,70 @@
+module tb_pipelined_multiplier;
+    reg clk;
+    reg reset;
+    reg valid_in;
+    reg [3:0] A, B;
+    wire ready;
+    wire [7:0] product;
+    wire result_valid;
+
+    pipelined_multiplier DUT(
+        .clk(clk),
+        .reset(reset),
+        .valid_in(valid_in),
+        .A(A),
+        .B(B),
+        .ready(ready),
+        .product(product),
+        .result_valid(result_valid)
+    );
+
+    // Generate 100 MHz clock
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    // Display every completed multiplication
+    always @(posedge clk) begin
+        if (result_valid) begin
+            $display(
+                "Time=%0t | Product=%0d",
+                $time, product
+            );
+        end
+     end
+
+    // Apply reset and send input pairs
+    initial begin
+        reset = 1;
+        valid_in = 0;
+        A = 0;
+        B = 0;
+        #20;
+        reset = 0;
+
+        // Send one multiplication pair per clock
+        @(negedge clk);
+        valid_in = 1;
+        A = 5; B = 3;
+        @(negedge clk);
+        A = 4; B = 6;
+        @(negedge clk);
+        A = 7; B = 2;
+        @(negedge clk);
+        A = 9; B = 8;
+        @(negedge clk);
+        A = 15; B = 15;
+        @(negedge clk);
+        A = 3; B = 5;
+        @(negedge clk);
+        A = 6; B = 4;
+        @(negedge clk);
+        A = 8; B = 7;
+        @(negedge clk);
+        valid_in = 0;
+        // Wait for all pipeline results
+        repeat (10) @(posedge clk);
+        $finish;
+    end
+endmodule
